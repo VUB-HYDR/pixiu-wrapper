@@ -195,3 +195,12 @@ Use the Makefile target:
 ```bash
 make test
 ```
+
+## As a datarelease archive
+
+`pip install "pixiu-wrapper[datarelease]"` registers Pixiu as the `pixiu` archive of [datarelease](https://github.com/zawadzkim/datarelease).
+Set `DATARELEASE_PIXIU=<bucket alias>:<prefix>` (e.g. `grow:data/releases`) and `archive = "pixiu"` on a release; `dr publish` then
+uploads `<release>-<version>.zip` with a `.release.json` sidecar (its sha256 and RELEASE.json), never replacing an existing release.
+Provisional releases are allowed. Pin from Pixiu with `dr pin pixiu:<alias>/<prefix>/<file>`.
+
+The plug-in's tests (`tests/test_datarelease_backend.py`) run when `datarelease` is installed in the environment and are skipped otherwise.
