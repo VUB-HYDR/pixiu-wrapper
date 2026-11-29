@@ -21,8 +21,14 @@ dependencies = [
   "tomli-w>=1.0.0,<2"
 ]
 
+[project.optional-dependencies]
+datarelease = ["datarelease>=1.0.0.dev0"]  # Pixiu as a datarelease archive (pixiu.datarelease)
+
 [project.scripts]
 pixiu = "pixiu.cli:main"
+
+[project.entry-points."datarelease.archives"]
+pixiu = "pixiu.datarelease:archive"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
